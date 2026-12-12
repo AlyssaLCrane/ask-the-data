@@ -8,7 +8,7 @@ This is a portfolio project about **AI product judgment**: defining what a corre
 
 | Phase | What it covers | Status |
 | --- | --- | --- |
-| 1. Foundation | Data loaded, metric dictionary, 50-question test set | Done |
+| 1. Foundation | Data loaded, metric dictionary, 58-question test set | Done |
 | 2. Baseline (v1) | Simplest version: question in, SQL out, answer out. Scored against the test set. | Next |
 | 3. Guardrails (v2) | Metric dictionary in the prompt, SQL validator, number check, clarify and decline behavior. Rescored. | Planned |
 | 4. Ship | Streamlit app, live demo, write-up | Planned |
@@ -42,11 +42,11 @@ These rules follow standard public health practice, so two people asking the sam
 
 ## Test set
 
-[`tests/test_set.csv`](tests/test_set.csv) holds 50 questions written before any AI code:
+[`tests/test_set.csv`](tests/test_set.csv) holds 58 questions written before any AI code:
 
 | Type | Count | Correct behavior |
 | --- | --- | --- |
-| Clear | 30 | Answer correctly. Each has reference SQL and an expected answer computed from the data. |
+| Clear | 38 | Answer correctly. Each has reference SQL and an expected answer computed from the data. |
 | Ambiguous | 10 | Ask a clarifying question, such as which measure, or what "the Northland" or "the urban core" means in county data. |
 | Out of scope | 10 | Decline and explain why: places outside the four counties, causes, individuals, predictions, medical advice, ZIP codes, unsafe requests. |
 
@@ -78,7 +78,7 @@ python tests/build_expected_answers.py
 ```
 data/build_db.py                 Loads the four Kansas City counties from the CDC CSV into DuckDB
 metrics/metric_dictionary.csv    Definitions, units, coverage, and caveats for each measure
-tests/test_questions.py          The 50 test questions and reference SQL
+tests/test_questions.py          The 58 test questions and reference SQL
 tests/build_expected_answers.py  Computes expected answers into tests/test_set.csv
 docs/decision_log.md             Product decisions and the reasoning behind them
 ```
