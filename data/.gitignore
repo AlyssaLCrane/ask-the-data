@@ -1,0 +1,3 @@
+# Raw CDC download and generated database: rebuild with data/build_db.py
+*.csv
+*.duckdb
