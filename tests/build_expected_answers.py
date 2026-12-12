@@ -50,6 +50,7 @@ def main():
             "expected_answer": answer,
             "reference_sql": q.get("sql", ""),
             "notes": q.get("note", ""),
+            "also_accept": q.get("also_accept", ""),
         })
 
     path = ROOT / "tests" / "test_set.csv"
