@@ -11,7 +11,7 @@ This is a portfolio project about **AI product judgment**: defining what a corre
 | 1. Foundation | Data loaded, metric dictionary, 58-question test set | Done |
 | 2. Baseline (v1) | Simplest version: question in, SQL out, answer out. Scored against the test set. | Done: 92% accuracy, 70% declines, 40% clarifying |
 | 3. Guardrails (v2 to v2.2) | Metric dictionary in the prompt, SQL validator, number check, query repair, clarify and decline behavior. Rescored. | Done: v2.2 meets every target |
-| 4. Ship | Streamlit app, live demo, write-up | Planned |
+| 4. Ship | Streamlit app, live demo, write-up | In progress: app built |
 
 ## The user and the problem
 
@@ -108,6 +108,7 @@ python tests/build_expected_answers.py
 python app/ask_v2.py "Which county has the highest rate of food insecurity?"   # one question
 python eval/run_eval.py --version v2                                          # full test set
 python eval/run_eval.py --version v1                                          # the v1 baseline
+streamlit run app/streamlit_app.py                                            # the demo app, in your browser
 ```
 
 The API key lives in a `.env` file in the project folder with one line, `ANTHROPIC_API_KEY=...`. The `.gitignore` keeps it out of GitHub.
@@ -122,10 +123,14 @@ tests/build_expected_answers.py  Computes expected answers into tests/test_set.c
 app/ask.py                       v1, the baseline: question in, SQL and a plain-English answer out
 app/ask_v2.py                    v2, with guardrails (see below)
 app/checks.py                    SQL validator, number check, and policy checks
+app/streamlit_app.py             The live demo: example questions, answers, and the data and query behind each one
+data/places_kc_extract.csv       The CDC rows for the four counties and the nation, used to build the demo's database
 eval/run_eval.py                 Runs the test set and writes a scorecard to eval/results/
 docs/decision_log.md             Product decisions and the reasoning behind them
 ```
 
 ## Notes
 
-The raw CSV and the generated database aren't committed. Rebuild them with the steps above.
+The full CDC download and the generated database aren't committed. The small four-county extract is, so the demo can build its own database. To rebuild locally: `python data/build_db.py data/places_kc_extract.csv`.
+
+The demo caps usage at 15 questions per visit and 300 per day, and the API account has a spending limit.
