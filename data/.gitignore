@@ -1,3 +1,5 @@
 # Raw CDC download and generated database: rebuild with data/build_db.py
 *.csv
 *.duckdb
+# Small extract of public CDC data for the four counties, used by the live demo
+!places_kc_extract.csv
