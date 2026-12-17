@@ -1,6 +1,8 @@
 # Ask the Data
 
-A self-serve assistant that answers plain-English questions about public health in the four counties that make up Kansas City, Missouri: Jackson, Clay, Platte, and Cass. Every answer comes with the number, the SQL behind it, a chart, and the caveats a careful analyst would add.
+**[Try the live demo](https://askthedata-kc.streamlit.app/)** · **[Read the case study](https://alyssalcrane.github.io/ask-the-data.html)**
+
+A self-serve assistant that answers plain-English questions about public health in the four counties that make up Kansas City, Missouri: Jackson, Clay, Platte, and Cass. Every answer comes with the number, the data and SQL behind it, and the caveats a careful analyst would add.
 
 This is a portfolio project about **AI product judgment**: defining what a correct answer looks like before building, measuring every version against that standard, and designing guardrails for a domain where a confident wrong number is worse than no answer.
 
@@ -11,7 +13,7 @@ This is a portfolio project about **AI product judgment**: defining what a corre
 | 1. Foundation | Data loaded, metric dictionary, 58-question test set | Done |
 | 2. Baseline (v1) | Simplest version: question in, SQL out, answer out. Scored against the test set. | Done: 92% accuracy, 70% declines, 40% clarifying |
 | 3. Guardrails (v2 to v2.2) | Metric dictionary in the prompt, SQL validator, number check, query repair, clarify and decline behavior. Rescored. | Done: v2.2 meets every target |
-| 4. Ship | Streamlit app, live demo, write-up | In progress: app built |
+| 4. Ship | Streamlit app, live demo, write-up | Done: [live demo](https://askthedata-kc.streamlit.app/) and [case study](https://alyssalcrane.github.io/ask-the-data.html) |
 
 ## The user and the problem
 
